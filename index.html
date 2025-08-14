@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebook Emporium - Your Digital Bookstore</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1600x800/6366f1/ffffff?text=Explore+Our+Ebooks');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-indigo-600">Ebook Emporium</a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#home" class="text-gray-600 hover:text-indigo-600">Home</a>
+                <a href="#ebooks" class="text-gray-600 hover:text-indigo-600">Ebooks</a>
+                <a href="#about" class="text-gray-600 hover:text-indigo-600">About</a>
+                <a href="#contact" class="text-gray-600 hover:text-indigo-600">Contact</a>
+            </div>
+            <button id="cart-button" class="relative text-gray-600 hover:text-indigo-600">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-indigo-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-24">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Discover Your Next Great Read</h1>
+            <p class="text-lg md:text-xl mb-8">Instantly download ebooks and PDFs from our curated collection.</p>
+            <a href="#ebooks" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-full text-lg transition duration-300">Browse Ebooks</a>
+        </div>
+    </section>
+
+    <!-- Ebooks Section -->
+    <section id="ebooks" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Ebooks</h2>
+            <div id="ebook-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Ebook items will be injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="bg-white py-20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <img src="https://placehold.co/600x400/e2e8f0/6366f1?text=Our+Story" alt="About Us" class="rounded-lg shadow-lg">
+                </div>
+                <div class="md:w-1/2 md:pl-12">
+                    <h2 class="text-3xl font-bold mb-4">About Ebook Emporium</h2>
+                    <p class="text-gray-600 mb-4">We are passionate about knowledge and believe that reading should be accessible to everyone, everywhere. Our mission is to provide a vast digital library of ebooks and epdfs, covering a wide range of genres and subjects.</p>
+                    <p class="text-gray-600">From timeless classics to modern bestsellers, our collection is carefully curated to ensure a high-quality reading experience for all our customers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12">Get In Touch</h2>
+            <div class="max-w-lg mx-auto bg-white p-8 rounded-lg shadow-lg">
+                <form>
+                    <div class="mb-4">
+                        <label for="name" class="block text-gray-700 font-medium mb-2">Name</label>
+                        <input type="text" id="name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600" placeholder="Your Name">
+                    </div>
+                    <div class="mb-4">
+                        <label for="email" class="block text-gray-700 font-medium mb-2">Email</label>
+                        <input type="email" id="email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600" placeholder="Your Email">
+                    </div>
+                    <div class="mb-4">
+                        <label for="message" class="block text-gray-700 font-medium mb-2">Message</label>
+                        <textarea id="message" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600" placeholder="Your Message"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-10">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Ebook Emporium. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-lg mx-4">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold">Your Cart</h3>
+                    <button id="close-cart" class="text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button>
+                </div>
+            </div>
+            <div id="cart-items" class="p-6 max-h-96 overflow-y-auto">
+                <!-- Cart items will be here -->
+            </div>
+            <div class="p-6 border-t">
+                <div class="flex justify-between items-center font-bold text-xl">
+                    <span>Total</span>
+                    <span id="cart-total">₹0.00</span>
+                </div>
+                <button id="checkout-button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg mt-6 transition duration-300">Proceed to Payment</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Message -->
+    <div id="success-message" class="fixed top-5 right-5 bg-green-500 text-white py-3 px-5 rounded-lg shadow-lg hidden transform transition-all duration-300">
+        Payment successful! Your ebook will be sent shortly.
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ebookList = document.getElementById('ebook-list');
+            const cartButton = document.getElementById('cart-button');
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartButton = document.getElementById('close-cart');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            const checkoutButton = document.getElementById('checkout-button');
+            const successMessage = document.getElementById('success-message');
+
+            // --- Your Ebook Data ---
+            const ebooks = [
+                { id: 1, title: 'The Charismatic Man', author: 'Art of Manliness', price: 10.00, image: 'https://placehold.co/300x450/6d28d9/ffffff?text=The+Charismatic+Man' },
+                { id: 2, title: 'Mastering JavaScript', author: 'John Smith', price: 299.00, image: 'https://placehold.co/300x450/f59e0b/ffffff?text=JavaScript' },
+                { id: 3, title: 'A Guide to Graphic Design', author: 'Emily White', price: 249.00, image: 'https://placehold.co/300x450/10b981/ffffff?text=Design' },
+                { id: 4, title: 'The Art of Creative Writing', author: 'Michael Brown', price: 159.00, image: 'https://placehold.co/300x450/ef4444/ffffff?text=Writing' },
+            ];
+
+            let cart = [];
+
+            // --- Functions ---
+
+            // Render ebooks on the page
+            function renderEbooks() {
+                ebookList.innerHTML = '';
+                ebooks.forEach(ebook => {
+                    const ebookElement = document.createElement('div');
+                    ebookElement.className = 'bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300';
+                    ebookElement.innerHTML = `
+                        <img src="${ebook.image}" alt="${ebook.title}" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">${ebook.title}</h3>
+                            <p class="text-gray-600 mb-4">by ${ebook.author}</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold text-indigo-600">₹${ebook.price.toFixed(2)}</span>
+                                <button data-id="${ebook.id}" class="add-to-cart-btn bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    ebookList.appendChild(ebookElement);
+                });
+            }
+
+            // Add item to cart
+            function addToCart(ebookId) {
+                const ebook = ebooks.find(e => e.id === ebookId);
+                const existingItem = cart.find(item => item.id === ebookId);
+
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({ ...ebook, quantity: 1 });
+                }
+                updateCart();
+            }
+
+            // Update cart display
+            function updateCart() {
+                renderCartItems();
+                updateCartTotal();
+                updateCartCount();
+            }
+
+            // Render items in the cart modal
+            function renderCartItems() {
+                cartItemsContainer.innerHTML = '';
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-center text-gray-500">Your cart is empty.</p>';
+                    return;
+                }
+
+                cart.forEach(item => {
+                    const cartItemElement = document.createElement('div');
+                    cartItemElement.className = 'flex justify-between items-center mb-4';
+                    cartItemElement.innerHTML = `
+                        <div class="flex items-center">
+                            <img src="${item.image}" alt="${item.title}" class="w-16 h-24 object-cover rounded-md mr-4">
+                            <div>
+                                <h4 class="font-bold">${item.title}</h4>
+                                <p class="text-gray-600">₹${item.price.toFixed(2)}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="mx-2">Qty: ${item.quantity}</span>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(cartItemElement);
+                });
+            }
+
+            // Update cart total price
+            function updateCartTotal() {
+                const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+                cartTotal.textContent = `₹${total.toFixed(2)}`;
+            }
+
+            // Update cart icon count
+            function updateCartCount() {
+                const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCount.textContent = count;
+            }
+
+            // Show/Hide Modals
+            function showModal(modal) {
+                modal.classList.remove('hidden');
+            }
+
+            function hideModal(modal) {
+                modal.classList.add('hidden');
+            }
+            
+            function showSuccessMessage() {
+                successMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 4000);
+            }
+
+            // --- Event Listeners ---
+
+            // Add to cart button clicks
+            ebookList.addEventListener('click', (e) => {
+                if (e.target.classList.contains('add-to-cart-btn')) {
+                    const ebookId = parseInt(e.target.dataset.id);
+                    addToCart(ebookId);
+                }
+            });
+
+            // Cart button click
+            cartButton.addEventListener('click', () => showModal(cartModal));
+            closeCartButton.addEventListener('click', () => hideModal(cartModal));
+
+            // Checkout button -> Triggers Razorpay
+            checkoutButton.addEventListener('click', () => {
+                if (cart.length === 0) {
+                    // In a real app, you might disable the button or show a message
+                    console.log("Cart is empty, cannot checkout.");
+                    return;
+                }
+                
+                const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+                // IMPORTANT: When you are ready to accept real payments,
+                // replace this test key with your own LIVE Key ID from Razorpay.
+                const razorpayKeyId = 'rzp_test_ILzWEvVIOd2UqM'; 
+
+                var options = {
+                    "key": razorpayKeyId,
+                    "amount": totalAmount * 100, // Amount is in currency subunits. Default currency is INR. Hence, 50000 refers to 50000 paise
+                    "currency": "INR",
+                    "name": "Ebook Emporium",
+                    "description": "Purchase of Ebooks",
+                    "image": "https://placehold.co/100x100/6366f1/ffffff?text=EE", // A small logo
+                    "handler": function (response){
+                        console.log(response.razorpay_payment_id);
+                        
+                        // This function is called after a successful payment.
+                        // In a real-world application, you would send `response.razorpay_payment_id`
+                        // to your backend server to verify the payment signature and confirm the transaction.
+                        // Only after successful verification on the server would you grant access to the ebook.
+
+                        // For this demo, we'll just show the success message.
+                        hideModal(cartModal);
+                        cart = []; // Clear the cart
+                        updateCart();
+                        showSuccessMessage();
+                    },
+                    "prefill": {
+                        "name": "Test User", // You can prefill customer details
+                        "email": "test.user@example.com",
+                        "contact": "9999999999"
+                    },
+                    "notes": {
+                        "address": "Ebook Emporium Corporate Office"
+                    },
+                    "theme": {
+                        "color": "#6366F1" // Indigo color
+                    }
+                };
+                var rzp1 = new Razorpay(options);
+                rzp1.open();
+            });
+
+            // --- Initial Load ---
+            renderEbooks();
+        });
+    </script>
+</body>
+</html>
