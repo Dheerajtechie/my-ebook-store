@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ebook Emporium - Your Digital Bookstore</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- This is the official Razorpay checkout script -->
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -16,21 +15,6 @@
             background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1600x800/6366f1/ffffff?text=Explore+Our+Ebooks');
             background-size: cover;
             background-position: center;
-        }
-        /* Simple animation for modals and messages */
-        .fade-in {
-            animation: fadeIn 0.3s ease-out forwards;
-        }
-        .fade-out {
-            animation: fadeOut 0.3s ease-in forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.95); }
-            to { opacity: 1; transform: scale(1); }
-        }
-        @keyframes fadeOut {
-            from { opacity: 1; transform: scale(1); }
-            to { opacity: 0; transform: scale(0.95); }
         }
     </style>
 </head>
@@ -79,7 +63,7 @@
         <div class="container mx-auto px-6">
             <div class="flex flex-col md:flex-row items-center">
                 <div class="md:w-1/2 mb-8 md:mb-0">
-                    <img src="https://placehold.co/600x400/e2e8f0/6366f1?text=Our+Story" alt="About Us" class="rounded-lg shadow-lg" onerror="this.onerror=null;this.src='https://placehold.co/600x400/e2e8f0/6366f1?text=Image+Not+Found';">
+                    <img src="https://placehold.co/600x400/e2e8f0/6366f1?text=Our+Story" alt="About Us" class="rounded-lg shadow-lg">
                 </div>
                 <div class="md:w-1/2 md:pl-12">
                     <h2 class="text-3xl font-bold mb-4">About Ebook Emporium</h2>
@@ -122,50 +106,35 @@
     </footer>
 
     <!-- Cart Modal -->
-    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-        <div class="bg-white rounded-lg shadow-xl w-full max-w-lg mx-4 fade-in">
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-lg mx-4">
             <div class="p-6 border-b">
                 <div class="flex justify-between items-center">
                     <h3 class="text-2xl font-bold">Your Cart</h3>
                     <button id="close-cart" class="text-gray-500 hover:text-gray-800 text-3xl leading-none">&times;</button>
                 </div>
             </div>
-            <div id="cart-items" class="p-6 max-h-64 overflow-y-auto">
+            <div id="cart-items" class="p-6 max-h-96 overflow-y-auto">
                 <!-- Cart items will be here -->
             </div>
             <div class="p-6 border-t">
-                <!-- Customer Details Form -->
-                <div class="space-y-4 mb-6">
-                     <div>
-                        <label for="customer-name" class="block text-gray-700 font-medium mb-2">Full Name</label>
-                        <input type="text" id="customer-name" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600" placeholder="Enter your full name">
-                    </div>
-                     <div>
-                        <label for="customer-email" class="block text-gray-700 font-medium mb-2">Email Address</label>
-                        <input type="email" id="customer-email" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600" placeholder="Enter your email for receipt">
-                    </div>
-                </div>
                 <div class="flex justify-between items-center font-bold text-xl">
                     <span>Total</span>
                     <span id="cart-total">₹0.00</span>
                 </div>
-                <button id="checkout-button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg mt-6 transition duration-300 disabled:bg-gray-400">Proceed to Payment</button>
+                <button id="checkout-button" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg mt-6 transition duration-300">Proceed to Payment</button>
             </div>
         </div>
     </div>
     
-    <!-- Generic Message Modal (for success or error) -->
-    <div id="message-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
-         <div class="bg-white rounded-lg shadow-xl w-full max-w-sm mx-4 p-8 text-center fade-in">
-            <p id="message-text" class="text-lg mb-6"></p>
-            <button id="close-message-modal" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-8 rounded-lg transition duration-300">Close</button>
-        </div>
+    <!-- Success Message -->
+    <div id="success-message" class="fixed top-5 right-5 bg-green-500 text-white py-3 px-5 rounded-lg shadow-lg hidden transform transition-all duration-300">
+        Payment successful! Your ebook will be sent shortly.
     </div>
 
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // --- Element References ---
             const ebookList = document.getElementById('ebook-list');
             const cartButton = document.getElementById('cart-button');
             const cartModal = document.getElementById('cart-modal');
@@ -174,9 +143,7 @@
             const cartCount = document.getElementById('cart-count');
             const cartTotal = document.getElementById('cart-total');
             const checkoutButton = document.getElementById('checkout-button');
-            const messageModal = document.getElementById('message-modal');
-            const messageText = document.getElementById('message-text');
-            const closeMessageModalButton = document.getElementById('close-message-modal');
+            const successMessage = document.getElementById('success-message');
 
             // --- Your Ebook Data ---
             const ebooks = [
@@ -186,15 +153,7 @@
                 { id: 4, title: 'The Art of Creative Writing', author: 'Michael Brown', price: 159.00, image: 'https://placehold.co/300x450/ef4444/ffffff?text=Writing' },
             ];
 
-            // --- State ---
             let cart = [];
-
-            // --- Razorpay Configuration ---
-            // IMPORTANT: In a real-world application, the Key ID might be public,
-            // but the Key Secret MUST NEVER be in client-side code. It should be
-            // on a secure server to create orders and verify payments.
-            const razorpayKeyId = 'rzp_live_R5uoKdXJGAYTgJ';
-            const razorpayKeySecret = 'VLBNCRrvSHAFWImKxDEpA3uX'; // For simulation ONLY.
 
             // --- Functions ---
 
@@ -205,7 +164,7 @@
                     const ebookElement = document.createElement('div');
                     ebookElement.className = 'bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300';
                     ebookElement.innerHTML = `
-                        <img src="${ebook.image}" alt="${ebook.title}" class="w-full h-64 object-cover" onerror="this.onerror=null;this.src='https://placehold.co/300x450/cccccc/ffffff?text=Image+Error';">
+                        <img src="${ebook.image}" alt="${ebook.title}" class="w-full h-64 object-cover">
                         <div class="p-6">
                             <h3 class="text-xl font-bold mb-2">${ebook.title}</h3>
                             <p class="text-gray-600 mb-4">by ${ebook.author}</p>
@@ -232,16 +191,13 @@
                     cart.push({ ...ebook, quantity: 1 });
                 }
                 updateCart();
-                showMessage(`'${ebook.title}' was added to your cart.`);
             }
 
-            // Update all parts of the cart
+            // Update cart display
             function updateCart() {
                 renderCartItems();
                 updateCartTotal();
                 updateCartCount();
-                // Disable checkout if cart is empty
-                checkoutButton.disabled = cart.length === 0;
             }
 
             // Render items in the cart modal
@@ -257,7 +213,7 @@
                     cartItemElement.className = 'flex justify-between items-center mb-4';
                     cartItemElement.innerHTML = `
                         <div class="flex items-center">
-                            <img src="${item.image}" alt="${item.title}" class="w-16 h-24 object-cover rounded-md mr-4" onerror="this.onerror=null;this.src='https://placehold.co/64x96/cccccc/ffffff?text=Img';">
+                            <img src="${item.image}" alt="${item.title}" class="w-16 h-24 object-cover rounded-md mr-4">
                             <div>
                                 <h4 class="font-bold">${item.title}</h4>
                                 <p class="text-gray-600">₹${item.price.toFixed(2)}</p>
@@ -283,95 +239,20 @@
                 cartCount.textContent = count;
             }
 
-            // --- Modal and Message Functions ---
+            // Show/Hide Modals
             function showModal(modal) {
                 modal.classList.remove('hidden');
-                modal.classList.add('flex');
             }
 
             function hideModal(modal) {
                 modal.classList.add('hidden');
-                modal.classList.remove('flex');
             }
             
-            function showMessage(message, isError = false) {
-                messageText.textContent = message;
-                messageText.className = isError ? 'text-lg mb-6 text-red-600' : 'text-lg mb-6';
-                showModal(messageModal);
-            }
-
-            // --- Payment Logic ---
-            
-            /**
-             * This function simulates the backend process of creating a Razorpay order.
-             * In a real application, this would be a secure API endpoint on your server.
-             * It would take the cart items, calculate the total, and then use the
-             * Razorpay Node.js SDK with your Key Secret to create an official order.
-             * For this demo, we will skip creating an order and pay the amount directly.
-             */
-            async function initiatePayment() {
-                const customerName = document.getElementById('customer-name').value.trim();
-                const customerEmail = document.getElementById('customer-email').value.trim();
-
-                if (!customerName || !customerEmail) {
-                    showMessage("Please enter your name and email.", true);
-                    return;
-                }
-
-                const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-                // Razorpay requires the amount in the smallest currency unit (e.g., paise for INR)
-                const amountInPaise = Math.round(totalAmount * 100);
-
-                var options = {
-                    "key": razorpayKeyId,
-                    "amount": amountInPaise,
-                    "currency": "INR",
-                    "name": "Ebook Emporium",
-                    "description": "Purchase of Ebooks",
-                    "image": "https://placehold.co/100x100/6366f1/ffffff?text=EE",
-                    // The 'handler' function is called by Razorpay after a successful payment
-                    "handler": function (response) {
-                        console.log('Payment successful response:', response);
-                        // In a real app, you send this response to your server for verification
-                        // Here, we simulate verification on the client side.
-                        mockVerifyPayment(response);
-                    },
-                    "prefill": {
-                        "name": customerName,
-                        "email": customerEmail,
-                    },
-                    "theme": {
-                        "color": "#6366F1"
-                    }
-                };
-                
-                // Open the Razorpay payment dialog
-                var rzp1 = new Razorpay(options);
-                rzp1.open();
-            }
-
-            /**
-             * This function simulates the backend verification of a payment.
-             * A real server would receive the payment details from the handler,
-             * reconstruct the signature using the order_id, payment_id, and your Key Secret,
-             * and check if it matches the signature from Razorpay. This confirms the payment is authentic.
-             * Here, we will just assume it's successful for the demo.
-             */
-            function mockVerifyPayment(paymentResponse) {
-                // In a real backend:
-                // const crypto = require('crypto');
-                // const hmac = crypto.createHmac('sha256', razorpayKeySecret);
-                // hmac.update(paymentResponse.razorpay_order_id + "|" + paymentResponse.razorpay_payment_id);
-                // const generated_signature = hmac.digest('hex');
-                // if (generated_signature == paymentResponse.razorpay_signature) { ... success ... }
-
-                console.log("Simulating payment verification... Success!");
-                
-                // If verification is successful:
-                hideModal(cartModal);
-                cart = []; // Clear the cart
-                updateCart();
-                showMessage("Payment successful! Your ebook will be sent shortly.");
+            function showSuccessMessage() {
+                successMessage.classList.remove('hidden');
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 4000);
             }
 
             // --- Event Listeners ---
@@ -384,19 +265,108 @@
                 }
             });
 
-            // Cart modal open/close
+            // Cart button click
             cartButton.addEventListener('click', () => showModal(cartModal));
             closeCartButton.addEventListener('click', () => hideModal(cartModal));
 
-            // Message modal close
-            closeMessageModalButton.addEventListener('click', () => hideModal(messageModal));
+            // Checkout button -> Triggers Razorpay
+            checkoutButton.addEventListener('click', async () => {
+                if (cart.length === 0) {
+                    console.log("Cart is empty, cannot checkout.");
+                    return;
+                }
 
-            // Checkout button -> Triggers payment initiation
-            checkoutButton.addEventListener('click', initiatePayment);
+                try {
+                    // Get customer details (you can add a form for this)
+                    const customerName = prompt("Please enter your name:") || "Customer";
+                    const customerEmail = prompt("Please enter your email:") || "customer@example.com";
+
+                    // Create order on backend
+                    const orderResponse = await fetch('http://localhost:3000/create-order', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            items: cart,
+                            customerEmail: customerEmail,
+                            customerName: customerName
+                        })
+                    });
+
+                    const orderData = await orderResponse.json();
+                    
+                    if (!orderData.success) {
+                        throw new Error('Failed to create order');
+                    }
+
+                    // Using your live Razorpay key for real payments
+                    const razorpayKeyId = 'rzp_live_R5uoKdXJGAYTgJ';
+
+                    var options = {
+                        "key": razorpayKeyId,
+                        "amount": orderData.amount,
+                        "currency": orderData.currency,
+                        "order_id": orderData.order_id,
+                        "name": "Ebook Emporium",
+                        "description": "Purchase of Ebooks",
+                        "image": "https://placehold.co/100x100/6366f1/ffffff?text=EE",
+                        "handler": async function (response) {
+                            console.log('Payment successful:', response);
+                            
+                            try {
+                                // Verify payment on backend
+                                const verifyResponse = await fetch('http://localhost:3000/verify-payment', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json',
+                                    },
+                                    body: JSON.stringify({
+                                        razorpay_order_id: response.razorpay_order_id,
+                                        razorpay_payment_id: response.razorpay_payment_id,
+                                        razorpay_signature: response.razorpay_signature
+                                    })
+                                });
+
+                                const verifyData = await verifyResponse.json();
+                                
+                                if (verifyData.success) {
+                                    hideModal(cartModal);
+                                    cart = []; // Clear the cart
+                                    updateCart();
+                                    showSuccessMessage();
+                                } else {
+                                    alert('Payment verification failed. Please contact support.');
+                                }
+                            } catch (error) {
+                                console.error('Error verifying payment:', error);
+                                alert('Payment verification failed. Please contact support.');
+                            }
+                        },
+                        "prefill": {
+                            "name": customerName,
+                            "email": customerEmail,
+                            "contact": ""
+                        },
+                        "notes": {
+                            "address": "Ebook Emporium Corporate Office"
+                        },
+                        "theme": {
+                            "color": "#6366F1"
+                        }
+                    };
+                    
+                    var rzp1 = new Razorpay(options);
+                    rzp1.open();
+                    
+                } catch (error) {
+                    console.error('Error creating order:', error);
+                    alert('Failed to create order. Please try again.');
+                }
+            });
 
             // --- Initial Load ---
             renderEbooks();
-            updateCart(); // Initialize cart state
         });
     </script>
 </body>
